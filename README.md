@@ -7,7 +7,9 @@
 ![Insights: where everyone landed and what the pool can do](docs/insights.png)
 
 **Live app:** https://pehla-call.vercel.app
-**Demo video:** _added before submission_
+**Demo video:** [1 min 53 s, with sound](docs/demo.mp4)
+
+[![Play the demo video](docs/demo.jpg)](docs/demo.mp4)
 
 ## The problem
 
