@@ -1,5 +1,5 @@
 import { runTask } from "./ai/tasks";
-import { locateQuote } from "./quotes";
+import { realPart } from "./quotes";
 import { redactForScreening } from "./redact";
 import { claimUnread, failReading, returnToQueue, saveScreening } from "./store";
 import type { Candidate, Finding, Requirement, Role, Verdict } from "./types";
@@ -66,8 +66,8 @@ export function completeFindings(raw: RawFinding[], requirements: Requirement[],
 /** A claim without a real quote behind it earns nothing. */
 export function checkQuote(finding: Finding, seen: string): Finding {
   if (finding.verdict === "not_stated") return { ...finding, quote: "" };
-  if (locateQuote(seen, finding.quote).length > 0) return finding;
-  return { ...finding, verdict: "unverified" };
+  const quote = realPart(seen, finding.quote);
+  return quote ? { ...finding, quote } : { ...finding, verdict: "unverified" };
 }
 
 /** Drops a summary containing a number that the resume doesn't. */

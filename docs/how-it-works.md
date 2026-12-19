@@ -17,7 +17,7 @@ Read these five files first. They hold the decisions; the rest is screens and st
 3. The page calls `/api/roles/[id]/screen` again and again. Each call takes up to four unread resumes with one SQL `UPDATE`, so two tabs can't take the same one. Small calls also fit inside a serverless time limit.
 4. `lib/redact.ts` hides identity and removes text written to the AI.
 5. The model returns a verdict and a quote for every requirement.
-6. `checkQuote` looks for the quote in that resume. Reading four at once could let the model mix people up, and this catches it, because someone else's words aren't there.
+6. `checkQuote` looks for the quote in that resume. Reading four at once could let the model mix people up, and this catches it, because someone else's words aren't there. If the model miscopied a word at the edge of a real quote, only the part that's really in the resume is kept.
 7. `rankCandidates` puts everyone in a list. It runs in the browser too, which is why changing a weight is instant.
 
 ## The ranking rules

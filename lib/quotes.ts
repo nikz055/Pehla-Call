@@ -24,6 +24,27 @@ export function locateQuote(text: string, quote: string): Span[] {
   return spans;
 }
 
+const MIN_REAL_SHARE = 0.75;
+
+/**
+ * Models sometimes miscopy a word at the edge of a real quote. Returns the
+ * part that is truly in the text, or null when too little of it is real. A
+ * changed number is never forgiven, because the number is often the claim.
+ */
+export function realPart(text: string, quote: string): string | null {
+  if (locateQuote(text, quote).length > 0) return quote;
+  const words = quote.trim().split(/\s+/);
+  const shortest = Math.ceil(words.length * MIN_REAL_SHARE);
+  for (let length = words.length - 1; length >= shortest; length -= 1) {
+    for (let start = 0; start + length <= words.length; start += 1) {
+      const part = words.slice(start, start + length).join(" ");
+      const dropped = [...words.slice(0, start), ...words.slice(start + length)].join(" ");
+      if (!/\d/.test(dropped) && locateQuote(text, part).length > 0) return part;
+    }
+  }
+  return null;
+}
+
 /** Stops "Java" from matching inside "JavaScript". */
 function findWholeWords(haystack: Letters, needle: string, text: string, from: number): number {
   let at = haystack.letters.indexOf(needle, from);

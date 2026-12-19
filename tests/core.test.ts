@@ -4,7 +4,7 @@ import { chooseQuestions, endWithLink, jobPostingJsonLd } from "@/lib/posting";
 import { checkHeadline, checkQuote, completeFindings } from "@/lib/screen";
 import { callListCsv } from "@/lib/csv";
 import { summarise } from "@/lib/insights";
-import { locateQuote } from "@/lib/quotes";
+import { locateQuote, realPart } from "@/lib/quotes";
 import { rankCandidates, silenceCounts } from "@/lib/ranking";
 import { readContact, readName, redactForScreening, splitAiInstructions } from "@/lib/redact";
 import type { Candidate, Posting, PostingFacets, Requirement, Role, Verdict } from "@/lib/types";
@@ -108,6 +108,13 @@ describe("quotes", () => {
   it("accepts a shortened quote only in order", () => {
     expect(locateQuote(text, "Built a booking app ... 400 students")).toHaveLength(2);
     expect(locateQuote(text, "400 students ... booking app")).toEqual([]);
+  });
+  it("keeps the real part when the model miscopies a word at the edge", () => {
+    const resume = "Processed 28 to 35 files a month in Encompass from application to close.";
+    expect(realPart(resume, "monthly files a month in Encompass from application")).toBe("files a month in Encompass from application");
+    expect(realPart(resume, "Processed 90 files a month in Encompass from application")).toBeNull();
+    expect(realPart(resume, "Expert in Encompass and three other systems")).toBeNull();
+    expect(realPart(resume, "")).toBeNull();
   });
   it("rejects anything that is not there", () => {
     expect(locateQuote(text, "used by 4000 students")).toEqual([]);
