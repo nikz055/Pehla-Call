@@ -1,0 +1,16 @@
+export const SAMPLE_FILES = [
+  "Meera_Krishnan.pdf",
+  "arjun-resume-final(2).pdf",
+  "Fathima_Rahman_Resume.docx",
+  "Rohan Deshmukh CV.pdf",
+  "Ananya_Iyer.pdf",
+  "VIKRAM_AI_ENGINEER.pdf",
+  "Kabir_Malhotra.pdf",
+  "sana_qureshi.docx",
+  "Deepak Pillai - Java.pdf",
+  "Ishita-Bose-Resume.pdf",
+  "Nitin Varma.pdf",
+  "Tanvi_Joshi_2026.docx",
+  "Harish_Gowda.pdf",
+  "resume_lakshmi.pdf",
+] as const;
