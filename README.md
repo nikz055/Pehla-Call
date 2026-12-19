@@ -78,6 +78,8 @@ Without a key, AI requests go to the hosted app, which runs only Pehla Call's ow
 
 Read that with care. It's a small set of fictional resumes, and the rule for "Ask before deciding" was adjusted after early runs on the same set. The answer key was not changed. `npm test` covers the rules that don't need AI.
 
+Those runs use a checklist a person has corrected. `npm run eval:draft` tests the AI's first draft with nobody correcting it. Over four runs, 12 to 14 of the 14 people landed in the right list, which is why the recruiter reviews the checklist first.
+
 ## Limits
 
 - Scanned resumes have no text to read. The app says so and asks for another file.

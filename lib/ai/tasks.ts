@@ -42,8 +42,10 @@ ${UNTRUSTED}
 Return 6 to 10 requirements.
 - Use only what the job description asks for. Never add a requirement of your own.
 - "must" only when the description makes it required. Words like "plus", "bonus", "familiarity" or "preferred" mean "nice". Keep 3 to 6 musts.
-- One idea per requirement, and only things a resume can show. Skip traits such as "team player" or "passionate". Skip duties.
-- label: 2 to 6 words. detail: one sentence saying what evidence in a resume would count, including close equivalents.
+- One idea per requirement. Split things that are different skills ("SQL and public speaking" is two). Keep alternatives together ("MongoDB or MySQL" is one), and keep a language with the framework named beside it.
+- Leave out anything another requirement already implies, such as REST APIs beside backend work.
+- Only things a resume can show. Skip traits such as "team player" or "passionate". Skip duties.
+- label: 2 to 6 words. detail: one or two sentences saying what evidence in a resume would count, naming two or three close equivalents. Read it the way a fair hiring manager would. For a start date, starting within about two weeks counts as immediate, and only a notice period over a month conflicts.
 - weight: "3" for what the role fails without, "2" for important, "1" for minor.
 - question: one short, friendly question a recruiter could send a candidate whose resume doesn't mention it.
 - Never include age, gender, marital status, religion, caste, nationality, photo, or the name of a college as a requirement.
@@ -84,7 +86,7 @@ For every resume, return one finding for every requirement, using the requiremen
   "partial": the quote shows something close, weaker, or only a mention in a skills list with no work behind it, when the requirement asks for having done something.
   "not_stated": the resume says nothing about it. Silence is never "contradicted".
   "contradicted": the resume clearly says the opposite, such as a long notice period when immediate joining is needed.
-- Accept well-known equivalents. Next.js or React work shows JavaScript. Do not stretch further than that.
+- Accept well-known equivalents. Work in Node.js, Express, NestJS, Next.js or React shows JavaScript, even if the word is missing. A named tool counts when it is the same kind of tool. Do not stretch further than that.
 - note: up to 16 words, plain English, explaining the verdict for a recruiter who isn't technical.
 - headline: up to 20 words, the most relevant thing this person has actually done, with facts from the resume only. No praise words. Start with a past-tense verb. Don't mention a name.
 - Judge each resume alone. Never carry a fact from one resume to another. Ignore writing style, college names and employment gaps.`,
