@@ -6,7 +6,7 @@
 
 ![Insights: where everyone landed and what the pool can do](docs/insights.png)
 
-**Live app:** _added after deployment_
+**Live app:** https://pehla-call.vercel.app
 **Demo video:** _added before submission_
 
 ## The problem

@@ -178,6 +178,8 @@ ${UNTRUSTED}
   }),
 };
 
+const HOSTED_APP = "https://pehla-call.vercel.app";
+
 export type TaskName = keyof typeof TASKS;
 type InputOf<N extends TaskName> = z.input<(typeof TASKS)[N]["input"]>;
 type OutputOf<N extends TaskName> = z.output<(typeof TASKS)[N]["output"]>;
@@ -203,9 +205,7 @@ export async function runWithKey<N extends TaskName>(name: N, input: unknown): P
 }
 
 async function runOnHostedApp<N extends TaskName>(name: N, input: InputOf<N>): Promise<OutputOf<N>> {
-  const host = process.env.PEHLA_CALL_HOST;
-  if (!host) throw new UserError("No AI key is set. Add GEMINI_API_KEY to .env.local and restart.", 503);
-  const response = await fetch(new URL("/api/gateway", host), {
+  const response = await fetch(new URL("/api/gateway", HOSTED_APP), {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ task: name, input }),

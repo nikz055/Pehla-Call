@@ -11,7 +11,7 @@ const body = z.object({ task: z.enum(Object.keys(TASKS) as [TaskName, ...TaskNam
 
 /** Lets a clone without a key run Pehla Call's own tasks. It accepts no free-form prompts. */
 export const POST = route(async ({ request }) => {
-  if (!hasModelKey()) throw new UserError("This server has no AI key either.", 503);
+  if (!hasModelKey()) throw new UserError("The hosted app has no AI key set.", 503);
   const { task, input } = await readBody(request, body);
   await allowAiCall(request);
   return runWithKey(task, input);
